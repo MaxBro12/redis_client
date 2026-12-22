@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "redis_client"
+version = "0.2.0"
+description = "Python redis extention"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+  "fastapi>=0.168.4",
+  "redis",
+]
+[project.optional-dependencies]
+tests = [
+    "pytest",
+    "pytest-asyncio",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["redis_client*"]
+[tool.uv]
+package = false
