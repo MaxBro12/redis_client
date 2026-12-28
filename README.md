@@ -1,6 +1,6 @@
 # Redis Client
 
-[english version](https://github.com/MaxBro12/Requests-Makers/blob/main/README_EN.md)
+[english version](https://github.com/MaxBro12/redis_client/blob/main/README_EN.md)
 
 По прозьбам вынес из [core](https://github.com/MaxBro12/core.git) в отдельный репозиторий.
 

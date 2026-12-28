@@ -52,7 +52,7 @@ class RedisClient:
 
     async def clear(self, key: str, spec_app_prefix: str | None = None):
         """
-        Удаляет все ключи приложения из Redis,
+        Удаляет все подобные ключи приложения из Redis,
         если указан spec_app_prefix удалятся ключи от других приложений с этим префиксом.
         Используйте с осторожностью.
         """
@@ -61,7 +61,7 @@ class RedisClient:
         async for k in self.__client.scan_iter(f'{key}*'):
             await self.__client.unlink(k)
 
-    async def set_json(self, key: str, data: dict, expire: int | None = None, debug: bool = False) -> None:
+    async def set_json(self, key: str, data: JsonValue, expire: int | None = None, debug: bool = False) -> None:
         """
         Сохраняет JSON данные в Redis.
         - key: Ключ для сохранения данных.
@@ -149,6 +149,6 @@ class RedisClient:
         except ConnectionError:
             return None
 
-    async def ping(self):
+    async def ping(self) -> bool:
         """Короткий метод ping"""
         return await self.__client.ping()
